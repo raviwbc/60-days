@@ -27,6 +27,7 @@ content: "Today";
     color: white;
     padding: 5px;
     border-radius: 50%;
+    top: 25px;
             
         }
         .img-size{
@@ -34,6 +35,9 @@ content: "Today";
     position: absolute;
     right: 1px;
     bottom: -40px;
+        }
+        .small{
+            font-size: 12px;
         }
     </style>
 </head>
@@ -62,15 +66,19 @@ content: "Today";
     let baseList = document.getElementsByClassName('base');
     for(let i = 60; i< (baseList.length + 60); i++){
         console.log(i)
-        checker(moment().add(i, 'days'), baseList[i - 60]);
+        checker(moment().add(i, 'days'), baseList[i - 60], (i - 60));
     }
-   function checker(date, id){
-       id.innerHTML = date.format("DD-MMM-YYYY (ddd)");
+   function checker(date, id, i){
+       
        let arrlist = ['Fri', 'Mon'];
        let day = date.format("ddd");
        let isThatDay = arrlist.includes(day);
+       let today = moment().add(i, 'days').format("DD-MMM");
        if(isThatDay){
-           id.style.background = '#ffe393'
+           id.style.background = '#ffe393';
+           id.innerHTML = date.format("DD-MMM-YYYY (ddd)") +"<br> <div class='small'>Need to book on " + today + "</div>";
+       }else{
+        id.innerHTML = date.format("DD-MMM-YYYY (ddd)");
        }
    }
 
