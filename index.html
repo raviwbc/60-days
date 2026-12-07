@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .base{
+            font-size: 18px;
+            padding: 10px;
+    font-family: cursive, 'sans-serif';
+    
+        }
+        .first{
+            padding: 20px;
+     font-size: 22px;
+    color: #3d3d3d;
+    font-weight: bolder;
+
+        }
+        .first::after{
+content: "Today";
+    position: absolute;
+    font-size: 16px;
+    right: 20px;
+    background: green;
+    color: white;
+    padding: 5px;
+    border-radius: 50%;
+            
+        }
+        .img-size{
+                height: 164px;
+    position: absolute;
+    right: 1px;
+    bottom: -40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="base first" ></div>
+    <div class="base"></div>
+    <div class="base"></div>
+    <div class="base"></div>
+    <div class="base"></div>
+    <div class="base"></div>
+    <div class="base"></div>
+
+    <div>
+        <img src="./image/train.gif" class="img-size" alt="">
+    </div>
+</body>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"
+  integrity="sha512-iJIt5wigccZYA4F3G8kWt8H0r43JDWpvBweaGct6QsveuU4zmyP6VX2EXMfSfA/Z80b1PfHUNLioFfY1Z55cCg=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+></script>
+<script>
+
+
+    let baseList = document.getElementsByClassName('base');
+    for(let i = 60; i< (baseList.length + 60); i++){
+        console.log(i)
+        checker(moment().add(i, 'days'), baseList[i - 60]);
+    }
+   function checker(date, id){
+       id.innerHTML = date.format("DD-MMM-YYYY (ddd)");
+       let arrlist = ['Fri', 'Mon'];
+       let day = date.format("ddd");
+       let isThatDay = arrlist.includes(day);
+       if(isThatDay){
+           id.style.background = '#ffe393'
+       }
+   }
+
+</script>
+</html>
