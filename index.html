@@ -70,7 +70,7 @@ content: "Today";
     }
    function checker(date, id, i){
        
-       let arrlist = ['Fri', 'Mon'];
+       let arrlist = ['Fri', 'Sun'];
        let day = date.format("ddd");
        let isThatDay = arrlist.includes(day);
        let today = moment().add(i, 'days').format("DD-MMM");
